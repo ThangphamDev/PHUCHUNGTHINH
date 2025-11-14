@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  /* Technology Theme */
+  --color-tech-50: #CDF1FF;
+  --color-tech-100: #71D9FF;
+  --color-tech-200: #00ABFD;
+  --color-tech-300: #00587C;
+  --color-tech-400: #003140;
+
+  /* Coffee Theme */
+  --color-coffee-50: #EDE0CF;
+  --color-coffee-100: #E0C0A9;
+  --color-coffee-200: #9C7055;
+  --color-coffee-300: #6A4731;
+  --color-coffee-400: #3B210A;
+
+  /* Restaurant Theme */
+  --color-restaurant-50: #CB842D;
+  --color-restaurant-100: #B5190D;
+  --color-restaurant-200: #330004;
+  --color-restaurant-300: #922A11;
+  --color-restaurant-400: #000000;
+
+  /* Food Theme */
+  --color-food-50: #FFB200;
+  --color-food-100: #FE5200;
+  --color-food-200: #F90016;
+  --color-food-300: #A60817;
+  --color-food-400: #8A2F2C;
+
+  /* Primary Brand Colors */
+  --color-primary-50: #EDE0CF;
+  --color-primary-100: #E0C0A9;
+  --color-primary-200: #9C7055;
+  --color-primary-300: #6A4731;
+  --color-primary-400: #3B210A;
+  --color-primary-500: #2B1707;
+
+  /* Accent Colors */
+  --color-accent-50: #CB842D;
+  --color-accent-100: #B5190D;
+  --color-accent-200: #922A11;
+
+  /* Neutral Colors */
+  --color-neutral-50: #FAFAFA;
+  --color-neutral-100: #F5F5F5;
+  --color-neutral-200: #E5E5E5;
+  --color-neutral-300: #D4D4D4;
+  --color-neutral-400: #A3A3A3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+}
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-elegant {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-400);
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animation Classes for GSAP */
+.fade-in {
+  opacity: 0;
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(-50px);
+}
+
+.scale-in {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 4rem;
+  }
+}
+
+/* Gradient Overlays */
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.gradient-overlay-top {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+}
