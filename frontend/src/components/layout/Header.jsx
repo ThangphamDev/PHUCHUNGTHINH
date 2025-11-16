@@ -20,9 +20,10 @@ const Header = () => {
 
   const navLinks = [
     { name: 'Trang Chủ', path: '/' },
-    { name: 'Thực Đơn', path: '/menu' },
-    { name: 'Về Chúng Tôi', path: '/about' },
-    { name: 'Liên Hệ', path: '/contact' },
+    { name: 'Ẩm Thực', path: '/restaurant' },
+    { name: 'Cà Phê', path: '/coffee' },
+    { name: 'Trà', path: '/tea' },
+    { name: 'Gọi Món', path: '/menu' },
   ];
 
   const isActive = (path) => location.pathname === path;
@@ -89,6 +90,13 @@ const Header = () => {
                   />
                 </Link>
               ))}
+              {/* Book Table Button - Desktop */}
+              <Link
+                to="/checkout?type=reservation"
+                className="bg-accent-100 hover:bg-accent-200 text-white font-body font-semibold px-6 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all transform hover:scale-105"
+              >
+                Đặt Bàn Ngay
+              </Link>
             </div>
 
             {/* Cart & Mobile Menu */}
@@ -121,7 +129,7 @@ const Header = () => {
           {/* Mobile Navigation */}
           <div
             className={`lg:hidden overflow-hidden transition-all duration-300 ${
-              isMenuOpen ? 'max-h-96 mt-4' : 'max-h-0'
+              isMenuOpen ? 'max-h-[600px] mt-4' : 'max-h-0'
             }`}
           >
             <div className="flex flex-col space-y-4 pb-4">
@@ -139,6 +147,14 @@ const Header = () => {
                   {link.name}
                 </Link>
               ))}
+              {/* Book Table Button - Mobile */}
+              <Link
+                to="/checkout?type=reservation"
+                onClick={() => setIsMenuOpen(false)}
+                className="bg-accent-100 hover:bg-accent-200 text-white font-body font-semibold py-3 px-4 rounded-lg text-center shadow-md"
+              >
+                Đặt Bàn Ngay
+              </Link>
               <div className="md:hidden flex flex-col space-y-2 text-sm text-neutral-600 pt-4 border-t border-neutral-200">
                 <a href="tel:+84123456789" className="flex items-center gap-2">
                   <Phone size={16} />
